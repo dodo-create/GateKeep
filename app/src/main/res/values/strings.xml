@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GateKeep</string>
+    <string name="app_subtitle">Residential Visitor Management &amp; Security</string>
+
+    <!-- Login -->
+    <string name="title_login">Welcome Back</string>
+    <string name="subtitle_login">Sign in to your account</string>
+    <string name="hint_email">Email Address</string>
+    <string name="hint_password">Password</string>
+    <string name="btn_login">Sign In</string>
+    <string name="err_empty_email">Please enter your email address</string>
+    <string name="err_invalid_email">Please enter a valid email address</string>
+    <string name="err_empty_password">Please enter your password</string>
+    <string name="err_invalid_credentials">Invalid email or password</string>
+    <string name="err_account_inactive">Your account is inactive. Please contact Admin.</string>
+    <string name="lbl_demo_credentials_title">Demo Credentials:</string>
+    <string name="lbl_demo_credentials_body">• Admin: admin@gatekeep.com / admin123\n• Security: guard1@gatekeep.com / guard123\n• Homeowner: homeowner1@gatekeep.com / home123</string>
+
+    <!-- Common Dashboard -->
+    <string name="btn_logout">Log Out</string>
+    <string name="lbl_welcome">Welcome,</string>
+    <string name="lbl_role">Role:</string>
+
+    <!-- Security Module -->
+    <string name="title_security_dashboard">Security Dashboard</string>
+    <string name="lbl_todays_assignment">Today\'s Assigned Block(s):</string>
+    <string name="lbl_no_assignment_today">No block assigned for today. Visitor registration is disabled.</string>
+    <string name="btn_add_visitor">Register New Visitor</string>
+    <string name="btn_view_visitor_logs">View Visitor Logs</string>
+
+    <!-- Add Visitor -->
+    <string name="title_add_visitor">Register New Visitor</string>
+    <string name="hint_visitor_name">Visitor Full Name</string>
+    <string name="hint_visitor_contact">Visitor Phone Number</string>
+    <string name="hint_visit_purpose">Purpose of Visit</string>
+    <string name="lbl_select_block">Select Assigned Block:</string>
+    <string name="hint_flat_number">Flat Number (e.g. 101)</string>
+    <string name="hint_remarks">Additional Remarks (Optional)</string>
+    <string name="btn_submit_request">Submit Request</string>
+    <string name="err_empty_visitor_name">Please enter visitor full name</string>
+    <string name="err_empty_visitor_contact">Please enter visitor contact number</string>
+    <string name="err_invalid_visitor_contact">Please enter a valid 10-digit phone number</string>
+    <string name="err_empty_purpose">Please enter purpose of visit</string>
+    <string name="err_empty_flat">Please enter flat number</string>
+    <string name="err_no_block_selected">Please select a block</string>
+    <string name="err_invalid_flat_association">Flat does not exist in selected block or has no assigned homeowner.</string>
+    <string name="err_guard_not_assigned">You are not assigned to this block for today.</string>
+    <string name="msg_request_submitted">Visitor request submitted successfully!</string>
+
+    <!-- Security Logs -->
+    <string name="title_security_logs">Visitor Entry Logs</string>
+    <string name="lbl_filter_all">All</string>
+    <string name="lbl_filter_pending">Pending</string>
+    <string name="lbl_filter_accepted">Accepted</string>
+    <string name="lbl_filter_denied">Denied</string>
+    <string name="empty_security_logs">No visitor logs found for your shifts.</string>
+
+    <!-- Homeowner Module -->
+    <string name="title_homeowner_dashboard">Homeowner Dashboard</string>
+    <string name="lbl_homeowner_info">Flat: %1$s | Block: %2$s</string>
+    <string name="lbl_pending_requests">Pending Approval Requests</string>
+    <string name="btn_view_history">View Visitor History</string>
+    <string name="empty_pending_requests">No pending visitor requests at this time.</string>
+    <string name="btn_accept">Accept Entry</string>
+    <string name="btn_deny">Deny Entry</string>
+    <string name="msg_request_accepted">Visitor entry accepted.</string>
+    <string name="msg_request_denied">Visitor entry denied.</string>
+
+    <!-- Homeowner History -->
+    <string name="title_homeowner_history">Visitor Entry History</string>
+    <string name="empty_homeowner_history">No historical visitor logs found.</string>
+
+    <!-- Admin Module -->
+    <string name="title_admin_dashboard">Admin Control Center</string>
+    <string name="btn_manage_security">Manage Security Staff</string>
+    <string name="btn_manage_blocks">Manage Residential Blocks</string>
+    <string name="btn_manage_homeowners">Manage Homeowners &amp; Flats</string>
+    <string name="btn_assign_security">Assign Security Guards</string>
+    <string name="btn_view_assignments">View Duty Assignments</string>
+
+    <!-- Manage Security -->
+    <string name="title_manage_security">Manage Security Staff</string>
+    <string name="lbl_add_guard_header">Add New Security Guard</string>
+    <string name="hint_guard_name">Guard Full Name</string>
+    <string name="hint_guard_contact">Guard Phone Number</string>
+    <string name="btn_add_guard">Add Security Guard</string>
+    <string name="lbl_existing_guards">Existing Security Guards</string>
+    <string name="err_duplicate_email">An account with this email already exists.</string>
+    <string name="msg_guard_added">Security guard registered successfully!</string>
+    <string name="msg_guard_status_updated">Guard status updated.</string>
+
+    <!-- Manage Blocks -->
+    <string name="title_manage_blocks">Manage Residential Blocks</string>
+    <string name="hint_block_name">Block Name (e.g., Block A)</string>
+    <string name="btn_add_block">Add Block</string>
+    <string name="lbl_existing_blocks">Existing Blocks</string>
+    <string name="err_empty_block_name">Please enter block name</string>
+    <string name="err_duplicate_block">Block already exists.</string>
+    <string name="msg_block_added">Block created successfully!</string>
+    <string name="empty_blocks">No blocks registered yet.</string>
+
+    <!-- Manage Homeowners & Flats -->
+    <string name="title_manage_homeowners">Manage Homeowners &amp; Flats</string>
+    <string name="lbl_add_homeowner_header">Register Homeowner &amp; Assign Flat</string>
+    <string name="hint_homeowner_name">Homeowner Full Name</string>
+    <string name="hint_homeowner_contact">Contact Number</string>
+    <string name="btn_register_homeowner">Register Homeowner</string>
+    <string name="lbl_existing_homeowners">Registered Homeowners &amp; Flats</string>
+    <string name="err_duplicate_flat">This flat already exists in the selected block.</string>
+    <string name="msg_homeowner_registered">Homeowner and flat registered successfully!</string>
+    <string name="empty_homeowners">No homeowners registered yet.</string>
+
+    <!-- Assign Security -->
+    <string name="title_assign_security">Assign Duty to Security Guard</string>
+    <string name="lbl_select_guard">Select Security Guard:</string>
+    <string name="lbl_select_duty_block">Select Block:</string>
+    <string name="lbl_select_duty_date">Select Assignment Date:</string>
+    <string name="btn_pick_date">Pick Date</string>
+    <string name="btn_save_assignment">Save Assignment</string>
+    <string name="err_duplicate_assignment">Guard is already assigned to a block on this date.</string>
+    <string name="err_guard_inactive_assignment">Cannot assign duty to an inactive security guard.</string>
+    <string name="msg_assignment_saved">Security duty assignment saved!</string>
+
+    <!-- Assignment Logs -->
+    <string name="title_assignment_logs">Security Duty Assignments</string>
+    <string name="empty_assignments">No duty assignments recorded.</string>
+    <string name="btn_delete_assignment">Delete</string>
+    <string name="msg_assignment_deleted">Duty assignment deleted.</string>
+
+    <!-- Item detail formatting -->
+    <string name="lbl_visitor_detail">Visitor: %1$s (%2$s)</string>
+    <string name="lbl_purpose_detail">Purpose: %1$s</string>
+    <string name="lbl_location_detail">Location: %1$s - Flat %2$s</string>
+    <string name="lbl_guard_detail">Guard: %1$s</string>
+    <string name="lbl_homeowner_detail">Homeowner: %1$s</string>
+    <string name="lbl_time_detail">Requested: %1$s</string>
+    <string name="lbl_response_time_detail">Responded: %1$s</string>
+    <string name="lbl_status">Status: %1$s</string>
+    <string name="lbl_remarks_detail">Remarks: %1$s</string>
+    <string name="lbl_assignment_item">%1$s assigned to %2$s on %3$s</string>
+
+    <!-- Deletion strings -->
+    <string name="msg_homeowner_deleted">Homeowner account deleted successfully.</string>
+    <string name="msg_guard_deleted">Security guard account deleted successfully.</string>
+    <string name="dialog_delete_homeowner_title">Delete Homeowner</string>
+    <string name="dialog_delete_homeowner_msg">Are you sure you want to delete this homeowner account and associated flat?</string>
+    <string name="dialog_delete_guard_title">Delete Security Guard</string>
+    <string name="dialog_delete_guard_msg">Are you sure you want to delete this security guard account?</string>
+    <string name="btn_confirm_delete">Delete</string>
+    <string name="btn_cancel">Cancel</string>
+</resources>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Application Pastel Theme Colors -->
+    <color name="purple_primary">#CB9DF0</color>
+    <color name="purple_primary_dark">#B37DE6</color>
+    <color name="pink_card">#F0C1E1</color>
+    <color name="peach_card">#FDDBBB</color>
+    <color name="pale_yellow_highlight">#FFF9BF</color>
+
+    <!-- Standard UI Colors -->
+    <color name="black">#212529</color>
+    <color name="white">#FFFFFF</color>
+    <color name="gray_light">#F8F9FA</color>
+    <color name="gray_medium">#E9ECEF</color>
+    <color name="gray_text">#6C757D</color>
+    <color name="gray_dark">#343A40</color>
+
+    <!-- Status Colors -->
+    <color name="status_pending_bg">#FFF9BF</color>
+    <color name="status_pending_text">#856404</color>
+    <color name="status_accepted_bg">#D4EDDA</color>
+    <color name="status_accepted_text">#155724</color>
+    <color name="status_denied_bg">#F8D7DA</color>
+    <color name="status_denied_text">#721C24</color>
+
+    <!-- Action Colors -->
+    <color name="btn_accept">#4CAF50</color>
+    <color name="btn_deny">#E53935</color>
+    <color name="btn_logout">#757575</color>
+</resources>

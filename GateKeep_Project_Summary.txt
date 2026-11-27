@@ -1,0 +1,413 @@
+GATEKEEP PROJECT SUMMARY
+=========================
+
+GateKeep is a single-module Kotlin Android application for managing residential visitors, security guards, homeowners, flats, blocks, assignments, and visitor approvals.
+
+1. PROJECT STRUCTURE
+--------------------
+Main files and folders:
+
+- build.gradle: root Gradle configuration.
+- settings.gradle: includes the app module.
+- gradle.properties: Gradle settings.
+- gradle/libs.versions.toml: dependency versions.
+- app/build.gradle: Android SDK, application ID, Java version, and dependencies.
+- app/src/main/AndroidManifest.xml: permissions, activities, and application configuration.
+- app/src/main/java/com/example/gatekeep/: Kotlin source files.
+- app/src/main/res/layout/: activity and RecyclerView layouts.
+- app/src/main/res/values/: strings, colors, and themes.
+- app/src/test/: local unit tests.
+- app/src/androidTest/: Android instrumentation tests.
+
+Configuration:
+
+- Namespace: com.example.gatekeep
+- Application ID: com.example.gatekeep
+- Minimum SDK: API 27
+- Target SDK: 36
+- Compile SDK: 37.1
+- Java compatibility: Java 11
+- Version: 1.0
+- Android Gradle Plugin: 9.2.1
+- Gradle: 9.4.1
+
+Libraries used:
+
+- AndroidX Core KTX
+- AndroidX Activity KTX
+- AppCompat
+- ConstraintLayout
+- Material Components
+- JUnit
+- AndroidX Test
+- Espresso
+
+There is no Firebase, Retrofit, OkHttp, Room, WorkManager, DataStore, or backend server.
+
+2. APPLICATION FLOW
+-------------------
+
+MainActivity -> LoginActivity
+
+LoginActivity routes the user according to role:
+
+- SECURITY -> SecurityDashboardActivity
+- HOMEOWNER -> HomeownerDashboardActivity
+- ADMIN -> AdminDashboardActivity
+
+Security flow:
+
+SecurityDashboardActivity
+- AddVisitorActivity
+- SecurityLogsActivity
+- LoginActivity after logout
+
+Homeowner flow:
+
+HomeownerDashboardActivity
+- Accept or deny visitor requests
+- HomeownerHistoryActivity
+- LoginActivity after logout
+
+Admin flow:
+
+AdminDashboardActivity
+- ManageSecurityActivity
+- ManageBlocksActivity
+- ManageHomeownersActivity
+- AssignSecurityActivity
+- AssignmentLogsActivity
+
+3. ACTIVITIES
+-------------
+
+MainActivity.kt
+- Launcher activity.
+- Immediately opens LoginActivity.
+- Does not display meaningful UI.
+
+LoginActivity.kt
+- Uses etEmail, etPassword, and btnLogin.
+- Validates email and password.
+- Authenticates through DatabaseHelper.
+- Rejects inactive accounts.
+- Routes to the correct role dashboard.
+- Sends USER_ID through the Intent.
+
+SecurityDashboardActivity.kt
+- Uses tvGuardWelcome, tvShiftDate, tvAssignedBlocks, cardNoShiftWarning, btnAddVisitor, btnViewVisitorLogs, and btnLogout.
+- Displays today's assignment.
+- Enables visitor registration only when the guard is assigned to a block today.
+- Opens visitor registration and visitor logs.
+
+AddVisitorActivity.kt
+- Uses etVisitorName, etVisitorContact, etPurpose, spBlock, etFlatNumber, etRemarks, btnCancel, and btnSubmit.
+- Collects visitor information.
+- Checks the selected block, flat, homeowner, and guard assignment.
+- Inserts a pending visitor request.
+- Sends a local notification to the homeowner.
+
+SecurityLogsActivity.kt
+- Uses four filter buttons, tvEmptyLogs, and rvVisitorLogs.
+- Displays visitor requests registered by the guard.
+- Filters All, Pending, Accepted, and Denied requests.
+
+HomeownerDashboardActivity.kt
+- Uses tvHomeownerWelcome, tvFlatInfo, btnViewHistory, btnLogout, tvEmptyPending, and rvPendingRequests.
+- Shows pending visitor requests.
+- Allows accepting or denying visitors.
+
+HomeownerHistoryActivity.kt
+- Uses four filter buttons, tvEmptyHistory, and rvVisitorHistory.
+- Displays the homeowner's previous visitor requests.
+
+AdminDashboardActivity.kt
+- Uses tvAdminWelcome, btnManageSecurity, btnManageBlocks, btnManageHomeowners, btnAssignSecurity, btnViewAssignments, and btnLogout.
+- Acts as the administrator menu.
+
+ManageSecurityActivity.kt
+- Uses etGuardName, etGuardEmail, etGuardContact, etGuardPassword, btnAddGuard, and rvGuards.
+- Adds guards, changes active status, and deletes guards.
+
+ManageBlocksActivity.kt
+- Uses etBlockName, btnAddBlock, tvEmptyBlocks, and rvBlocks.
+- Adds and lists residential blocks.
+
+ManageHomeownersActivity.kt
+- Uses etHomeownerName, etHomeownerEmail, etHomeownerContact, etHomeownerPassword, spBlock, etFlatNumber, btnRegisterHomeowner, tvEmptyHomeowners, and rvHomeowners.
+- Creates homeowner accounts and assigns flats.
+
+AssignSecurityActivity.kt
+- Uses spGuard, spBlock, tvSelectedDate, btnPickDate, and btnSaveAssignment.
+- Uses DatePickerDialog to assign a guard to a block for a date.
+
+AssignmentLogsActivity.kt
+- Uses tvEmptyAssignments and rvAssignments.
+- Lists and deletes guard duty assignments.
+
+4. TEXTVIEWS AND INPUT FIELDS
+-----------------------------
+
+The application mainly uses Material TextInputEditText controls instead of plain Android EditText controls. These are placed inside TextInputLayout containers.
+
+Login layout:
+- etEmail: email input.
+- etPassword: password input.
+
+Visitor registration layout:
+- etVisitorName
+- etVisitorContact
+- etPurpose
+- etFlatNumber
+- etRemarks
+
+Security management layout:
+- etGuardName
+- etGuardEmail
+- etGuardContact
+- etGuardPassword
+
+Block management layout:
+- etBlockName
+
+Homeowner management layout:
+- etHomeownerName
+- etHomeownerEmail
+- etHomeownerContact
+- etHomeownerPassword
+- etFlatNumber
+
+TextViews are used for titles, labels, welcome messages, dates, block information, flat information, empty-state messages, visitor details, statuses, timestamps, guard details, homeowner details, and assignment details.
+
+Important TextView IDs include:
+
+- tvGuardWelcome
+- tvShiftDate
+- tvAssignedBlocks
+- tvHomeownerWelcome
+- tvFlatInfo
+- tvAdminWelcome
+- tvVisitorName
+- tvStatus
+- tvPurpose
+- tvLocation
+- tvGuardName
+- tvRemarks
+- tvRequestTime
+- tvResponseTime
+- tvEmptyLogs
+- tvEmptyHistory
+- tvEmptyBlocks
+- tvEmptyHomeowners
+- tvEmptyAssignments
+
+5. OTHER UI COMPONENTS
+----------------------
+
+Buttons are used for login, logout, navigation, visitor registration, visitor approval or denial, filtering, adding guards and blocks, homeowner registration, date selection, assignment saving, and cancellation.
+
+Spinners are used for:
+
+- Selecting a block while registering a visitor.
+- Selecting a block while registering a homeowner.
+- Selecting a guard during assignment.
+- Selecting a block during assignment.
+
+RecyclerViews display:
+
+- Visitor logs.
+- Pending homeowner requests.
+- Security guards.
+- Homeowners.
+- Blocks.
+- Duty assignments.
+
+RecyclerView adapters:
+
+- VisitorLogsAdapter.kt
+- PendingRequestsAdapter.kt
+- SecurityStaffAdapter.kt
+- HomeownerAdapter.kt
+- BlockAdapter.kt
+- AssignmentAdapter.kt
+
+Switch control:
+- switchActive enables or disables a security guard account.
+
+ImageView:
+- The login screen contains a lock/application image.
+
+ImageButton:
+- Delete actions for guards, homeowners, and assignments.
+
+6. INTENTS AND NAVIGATION
+-------------------------
+
+The project uses explicit Intents only.
+
+Navigation:
+
+- MainActivity -> LoginActivity
+- LoginActivity -> SecurityDashboardActivity, HomeownerDashboardActivity, or AdminDashboardActivity
+- SecurityDashboardActivity -> AddVisitorActivity
+- SecurityDashboardActivity -> SecurityLogsActivity
+- HomeownerDashboardActivity -> HomeownerHistoryActivity
+- AdminDashboardActivity -> all admin management screens
+
+The USER_ID extra is passed between activities so the next screen knows which database user is active.
+
+Logout uses FLAG_ACTIVITY_NEW_TASK and FLAG_ACTIVITY_CLEAR_TASK so the user cannot return to the dashboard with the Back button.
+
+Notifications create a PendingIntent that opens HomeownerDashboardActivity and passes the homeowner USER_ID.
+
+There are no web links, deep links, camera intents, gallery intents, phone intents, SMS intents, or external application navigation.
+
+7. PERMISSIONS
+--------------
+
+AndroidManifest.xml declares only these permissions:
+
+POST_NOTIFICATIONS
+- Used for visitor-arrival notifications.
+- Declared in the manifest, but a runtime permission request is not implemented for Android 13 and later.
+
+VIBRATE
+- Used by notification vibration settings.
+
+The app does not request Internet, camera, contacts, location, storage, phone, SMS, or Bluetooth permissions.
+
+8. DATABASE
+-----------
+
+DatabaseHelper.kt manages a local SQLite database named gatekeep.db. The database version is 2 and foreign-key enforcement is enabled.
+
+Tables:
+
+Users
+- User ID, name, email, password hash, role, contact, and active status.
+
+Blocks
+- Residential block names.
+
+Flats
+- Flat number, block, and homeowner.
+
+SecurityAssignments
+- Guard, block, and assigned date.
+
+VisitorRequests
+- Visitor name, contact, purpose, remarks, flat, block, guard, homeowner, status, request timestamp, and response timestamp.
+
+Visitor statuses:
+
+- PENDING
+- ACCEPTED
+- DENIED
+
+9. DEMO DATA
+------------
+
+The first database creation inserts demo accounts and sample records.
+
+Admin:
+- Email: admin@gatekeep.com
+- Password: admin123
+
+Security:
+- Email: guard1@gatekeep.com
+- Password: guard123
+
+Homeowner:
+- Email: homeowner1@gatekeep.com
+- Password: home123
+
+The database also creates sample guards, homeowners, blocks, flats, assignments, and one pending visitor request.
+
+10. AUTHENTICATION AND PASSWORDS
+--------------------------------
+
+PasswordUtils.kt hashes passwords with SHA-256.
+
+Login process:
+
+1. Email is trimmed and converted to lowercase.
+2. The matching user is loaded from SQLite.
+3. The entered password is hashed.
+4. The hash is compared with the stored hash.
+5. The active status is checked.
+6. The user is sent to the role dashboard.
+
+There is no online authentication, server session, Firebase Authentication, or persisted login session.
+
+11. NOTIFICATIONS
+-----------------
+
+Notifications are local device notifications.
+
+When a guard registers a visitor:
+
+1. The visitor request is inserted into SQLite.
+2. A notification channel is created.
+3. A notification is shown.
+4. Tapping the notification opens the homeowner dashboard.
+
+Because there is no backend, the notification cannot reach a homeowner on another device.
+
+12. RESOURCES AND THEME
+-----------------------
+
+Important resource files:
+
+- res/values/strings.xml
+- res/values/colors.xml
+- res/values/themes.xml
+- res/values-night/themes.xml
+
+The application uses Theme.Material3.DayNight.NoActionBar.
+
+The color scheme includes pastel purple, pink, peach, pale yellow, gray, green accepted status, and red denied status colors.
+
+13. BACKUP
+----------
+
+Backup is enabled in AndroidManifest.xml.
+
+Rules are referenced from:
+
+- res/xml/backup_rules.xml
+- res/xml/data_extraction_rules.xml
+
+The files contain mostly default rules and do not explicitly exclude the SQLite database. Local application data may therefore be included in Android backup depending on device and Android version.
+
+14. TESTS
+---------
+
+ExampleUnitTest.kt only checks that 2 + 2 equals 4.
+
+ExampleInstrumentedTest.kt only checks that the package name is com.example.gatekeep.
+
+There are no tests for login, database operations, role routing, visitor registration, assignments, approvals, notifications, logout, admin access, or input validation.
+
+15. IMPORTANT LIMITATIONS
+-------------------------
+
+- Passwords use unsalted SHA-256 instead of a password-specific security algorithm.
+- Demo passwords are stored in the source seed data.
+- SQLite data is not encrypted.
+- Database operations run on the UI thread.
+- Database upgrades drop and recreate tables, which can destroy existing data.
+- Notification permission is declared but not requested at runtime.
+- Notifications work only on the local device.
+- Admin child screens do not independently verify the administrator role.
+- USER_ID passed through an Intent is trusted.
+- Homeowner creation and flat creation are not transactional.
+- Contact validation is limited.
+- Some error messages are hardcoded in Kotlin rather than stored in strings.xml.
+- The security dashboard contains one heading that appears to use the admin title string accidentally.
+- The login layout contains demo credential strings, but the demo credential card appears empty.
+- Current tests do not verify the real application behavior.
+
+SUMMARY
+=======
+
+GateKeep is a local SQLite-based residential visitor-management Android app. It has three user roles: administrator, security guard, and homeowner. It uses XML layouts, Material TextInputEditText fields, TextViews, Buttons, Spinners, RecyclerViews, explicit Intents, local notifications, and SQLite persistence. It is suitable as a college/demo project, but it would need stronger security, background database operations, runtime notification permission handling, proper authorization checks, and a backend for production use.
